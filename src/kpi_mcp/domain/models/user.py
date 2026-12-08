@@ -3,7 +3,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import Index, String, column, func
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from kpi_mcp.models.base import (
+from kpi_mcp.domain.models.base import (
     Base,
     SoftActiveMixin,
     TimestampMixin,
@@ -11,7 +11,7 @@ from kpi_mcp.models.base import (
 )
 
 if TYPE_CHECKING:
-    from kpi_mcp.models.dataset import Dataset
+    from kpi_mcp.domain.models.dataset import Dataset
 
 
 class User(TimestampMixin, UUIDPrimaryKeyMixin, SoftActiveMixin, Base):

@@ -14,7 +14,7 @@ from sqlalchemy import (
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from kpi_mcp.models.base import (
+from kpi_mcp.domain.models.base import (
     Base,
     SoftActiveMixin,
     TimestampMixin,
@@ -22,8 +22,8 @@ from kpi_mcp.models.base import (
 )
 
 if TYPE_CHECKING:
-    from kpi_mcp.models.dataset import Dataset
-    from kpi_mcp.models.kpi_snapshot import KPISnapshot
+    from kpi_mcp.domain.models.dataset import Dataset
+    from kpi_mcp.domain.models.kpi_snapshot import KPISnapshot
 
 
 class ScheduleFrequency(StrEnum):

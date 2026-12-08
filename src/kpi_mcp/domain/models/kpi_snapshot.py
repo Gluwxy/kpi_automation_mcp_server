@@ -13,10 +13,10 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from kpi_mcp.models.base import Base, CreatedAtMixin, UUIDPrimaryKeyMixin
+from kpi_mcp.domain.models.base import Base, CreatedAtMixin, UUIDPrimaryKeyMixin
 
 if TYPE_CHECKING:
-    from kpi_mcp.models.kpi import KPI
+    from kpi_mcp.domain.models.kpi import KPI
 
 
 class KPISnapshot(UUIDPrimaryKeyMixin, CreatedAtMixin, Base):

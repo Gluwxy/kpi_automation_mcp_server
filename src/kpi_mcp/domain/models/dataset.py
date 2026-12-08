@@ -4,7 +4,7 @@ from typing import TYPE_CHECKING
 from sqlalchemy import ForeignKey, String, UniqueConstraint, Uuid
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from kpi_mcp.models.base import (
+from kpi_mcp.domain.models.base import (
     Base,
     SoftActiveMixin,
     TimestampMixin,
@@ -12,8 +12,8 @@ from kpi_mcp.models.base import (
 )
 
 if TYPE_CHECKING:
-    from kpi_mcp.models.kpi import KPI
-    from kpi_mcp.models.user import User
+    from kpi_mcp.domain.models.kpi import KPI
+    from kpi_mcp.domain.models.user import User
 
 
 class Dataset(TimestampMixin, UUIDPrimaryKeyMixin, SoftActiveMixin, Base):
