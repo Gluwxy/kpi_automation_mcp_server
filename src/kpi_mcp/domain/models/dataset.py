@@ -23,7 +23,6 @@ class Dataset(TimestampMixin, UUIDPrimaryKeyMixin, SoftActiveMixin, Base):
         UniqueConstraint("user_id", "source_table"),
         {"comment": "Registered data sources per user used to compute KPIs"},
     )
-
     user_id: Mapped[uuid.UUID] = mapped_column(
         Uuid, ForeignKey("users.id", ondelete="RESTRICT")
     )

@@ -1,3 +1,3 @@
-from mcp.server.mcpserver import MCPServer
+from mcp.server import MCPServer
 
 mcp = MCPServer("KPI Automation MCP Server")

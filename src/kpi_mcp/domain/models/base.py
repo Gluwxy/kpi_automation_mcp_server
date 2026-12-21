@@ -57,3 +57,18 @@ class SoftActiveMixin:
 
 class TimestampMixin(CreatedAtMixin, UpdatedAtMixin):
     """Adds both `created_at` and `updated_at` UTC-aware timestamp columns."""
+
+
+# from sqlalchemy.orm import configure_mappers
+# import kpi_mcp.domain.models  # noqa: F401 - asegura que todos los modelos estén registrados
+# from kpi_mcp.domain.models.base import Base
+
+# configure_mappers()
+
+# for table in Base.metadata.sorted_tables:
+#   for fk in table.foreign_keys:
+#     print(
+#         f"{fk.parent.table.fullname}.{fk.parent.name} "
+#         f"-> {fk.column.table.fullname}.{fk.column.name} "
+#         f"(raw={fk.target_fullname})"
+#     )

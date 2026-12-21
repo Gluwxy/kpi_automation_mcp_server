@@ -2,6 +2,9 @@ from collections.abc import AsyncGenerator
 
 import pytest
 import pytest_asyncio
+from httpx import ASGITransport, AsyncClient
+from mcp import Client
+from mcp.server import MCPServer
 from sqlalchemy.ext.asyncio import (
     AsyncEngine,
     AsyncSession,
@@ -14,6 +17,8 @@ from kpi_mcp.core import db as db_module
 from kpi_mcp.domain.models.base import Base
 from kpi_mcp.domain.models.dataset import Dataset
 from kpi_mcp.domain.models.user import User
+from kpi_mcp.main import app
+from kpi_mcp.mcp.tools import register_tools
 
 
 def _assert_test_db(engine: AsyncEngine) -> None:
@@ -77,6 +82,29 @@ async def session_factory(
         finally:
             if transaction.is_active:
                 await transaction.rollback()
+
+
+@pytest_asyncio.fixture
+async def client(db_session: AsyncSession) -> AsyncGenerator[AsyncClient]:
+    app.dependency_overrides[db_module.get_db_session] = lambda: db_session
+    try:
+        async with AsyncClient(
+            transport=ASGITransport(app=app), base_url="http://test"
+        ) as client:
+            yield client
+
+    finally:
+        app.dependency_overrides.clear()
+
+
+@pytest_asyncio.fixture
+async def mcp_client(
+    session_factory: async_sessionmaker[AsyncSession],
+) -> AsyncGenerator[Client]:
+    server = MCPServer("KPI Automation MCP Server")
+    register_tools(server, session_factory)
+    async with Client(server, raise_exceptions=True) as client:
+        yield client
 
 
 @pytest_asyncio.fixture

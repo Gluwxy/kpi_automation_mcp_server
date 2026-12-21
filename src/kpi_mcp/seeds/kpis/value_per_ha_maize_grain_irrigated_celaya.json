@@ -1,0 +1,35 @@
+{
+  "name": "value_per_ha_maize_grain_irrigated_celaya",
+  "description": "Production value per harvested hectare ($MXN/Ha) for irrigated grain corn in Celaya (mun_id=7, crop_id=7490000), aggregated across agricultural cycles.",
+  "unit_format": "$MXN/Ha",
+  "schedule_frequency": "annual",
+  "is_active": true,
+  "kpi_expression": {
+    "type": "ratio",
+    "numerator": {
+      "agg": "SUM",
+      "field": "value_mxn"
+    },
+    "denominator": {
+      "agg": "SUM",
+      "field": "harvested_ha"
+    },
+    "filters": [
+      {
+        "field": "mun_id",
+        "op": "eq",
+        "value": 7
+      },
+      {
+        "field": "crop_id",
+        "op": "eq",
+        "value": 7490000
+      },
+      {
+        "field": "water_regime",
+        "op": "eq",
+        "value": "irrigated"
+      }
+    ]
+  }
+}

@@ -17,9 +17,12 @@ services:
       - postgres_data:/var/lib/postgresql/data
 
   mcp:
+    image: kpi-mcp:${MCP_VERSION:-latest}
     build:
       context: .
       dockerfile: Dockerfile
+      args:
+        MCP_VERSION: ${MCP_VERSION:-1.0.0}
     container_name: mcp_server
     restart: unless-stopped
     env_file:

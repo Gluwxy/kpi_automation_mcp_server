@@ -1,11 +1,13 @@
 .PHONY: help lint format format-check type-check check test pre-commit ci \
-	docker-build docker-smoke docker-push
+	docker-build docker-smoke docker-push test-db
 
 PROJECT_ROOT := $(dir $(abspath $(lastword $(MAKEFILE_LIST))))
 SRC ?= $(PROJECT_ROOT)src/kpi_mcp
 TESTS ?= $(PROJECT_ROOT)tests
 RUN := uv run
 CONTAINER := smoketest
+PG_CONTAINER := postgres_db
+TEST_DB := kpi_mcp_test
 
 # Docker Image - GitHub Container Registry (GHCR)
 IMAGE ?= ghcr.io/gluwxy/kpi_automation_mcp_server
@@ -24,6 +26,7 @@ help:
 	@echo "  make docker-build  - Build Docker image $(IMAGE):$(TAG)"
 	@echo "  make docker-smoke  - Check container healthiness (/health)"
 	@echo "  make docker-push   - Push Docker image to GHCR"
+	@echo "  make test-db       - Create test database ($(TEST_DB))"
 
 lint:
 	@echo "Linting..."
@@ -84,3 +87,6 @@ docker-push:
 	@echo "Pushing $(IMAGE):$(TAG) and $(IMAGE):latest to GHCR..."
 	docker push $(IMAGE):$(TAG)
 	docker push $(IMAGE):latest
+
+test-db:
+	-docker exec $(PG_CONTAINER) sh -c 'createdb -U "$$POSTGRES_USER" $(TEST_DB)'

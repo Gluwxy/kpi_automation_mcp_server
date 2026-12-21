@@ -1,6 +1,8 @@
 # --- Builder ---
 FROM python:3.14-slim AS builder
 
+ARG MCP_VERSION=1.0.0
+
 COPY --from=ghcr.io/astral-sh/uv:0.13.5 /uv /bin/
 
 ENV UV_COMPILE_BYTECODE=1 \
@@ -40,5 +42,7 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD python -c "import urllib.request; urllib.request.urlopen('http://localhost:8000/health', timeout=3).read()"
 
+LABEL version="${MCP_VERSION}" \
+      description="KPI Automation MCP Server"
 
 CMD ["kpi-mcp"]
