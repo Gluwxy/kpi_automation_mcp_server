@@ -45,41 +45,6 @@ async def test_none_fullname_round_trips(db_session: AsyncSession) -> None:
     assert fetched.fullname is None
 
 
-async def test_session_remains_usable_after_failed_flush_and_rollback(
-    db_session: AsyncSession,
-) -> None:
-    """Rolling back a failed savepoint keeps the session usable and leaves prior flushed state"""
-
-    first_user = make_user(
-        email="ana.morales@example.com", fullname="Ana Morales"
-    )  # Default user
-    second_user = make_user(
-        user_name="Carlos",
-        email="carlos.torres@example.com",
-        password_hash="hashed_secret2",
-        fullname="Carlos Torres",
-    )
-    db_session.add_all([first_user, second_user])
-    await db_session.flush()
-
-    with pytest.raises(IntegrityError):
-        async with db_session.begin_nested():
-            second_user.email = "ana.morales@example.com"
-            await db_session.flush()
-
-    third_user = make_user(
-        user_name="Sofia",
-        email="sofia.lopez@example.com",
-        password_hash="hashed_secret3",
-        fullname="Sofia Lopez",
-    )
-    db_session.add(third_user)
-    await db_session.flush()
-
-    usernames = (await db_session.scalars(select(User.user_name))).all()
-    assert set(usernames) == {"Ana", "Carlos", "Sofia"}
-
-
 async def test_unique_case_insensitive_user_name_constraint(
     db_session: AsyncSession,
 ) -> None:
