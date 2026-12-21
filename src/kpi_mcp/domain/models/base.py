@@ -17,7 +17,9 @@ NAMING_CONVENTION = {
 class Base(DeclarativeBase):
     """Base Class for ORM Models (SQLAlchemy)"""
 
-    metadata: ClassVar[MetaData] = MetaData(naming_convention=NAMING_CONVENTION)
+    metadata: ClassVar[MetaData] = MetaData(
+        schema="kpi_mcp", naming_convention=NAMING_CONVENTION
+    )
 
 
 class UUIDPrimaryKeyMixin:

@@ -41,11 +41,11 @@ class KPI(TimestampMixin, UUIDPrimaryKeyMixin, SoftActiveMixin, Base):
         {"comment": "KPI definitions tailored per dataset"},
     )
 
-    name: Mapped[str] = mapped_column(String(50))
+    name: Mapped[str] = mapped_column(String(50), nullable=False)
     dataset_id: Mapped[uuid.UUID] = mapped_column(
-        Uuid, ForeignKey("datasets.id", ondelete="RESTRICT")
+        Uuid, ForeignKey("datasets.id", ondelete="RESTRICT"), nullable=False
     )
-    description: Mapped[str | None] = mapped_column(String(500))
+    description: Mapped[str | None] = mapped_column(String(500), nullable=True)
     schedule_frequency: Mapped[ScheduleFrequency | None] = mapped_column(
         SQLEnum(
             ScheduleFrequency,
@@ -54,12 +54,15 @@ class KPI(TimestampMixin, UUIDPrimaryKeyMixin, SoftActiveMixin, Base):
             native_enum=False,
             create_constraint=True,
             values_callable=lambda enum_cls: [item.value for item in enum_cls],
-        )
+        ),
+        nullable=True,
     )
     kpi_expression: Mapped[dict[str, Any]] = mapped_column(
-        JSONB, comment="Structured JSON definition of the KPI aggregation or formula"
+        JSONB,
+        nullable=False,
+        comment="Structured JSON definition of the KPI aggregation or formula",
     )
-    unit_format: Mapped[str | None] = mapped_column(String(20))
+    unit_format: Mapped[str | None] = mapped_column(String(20), nullable=True)
 
     dataset: Mapped[Dataset] = relationship(back_populates="kpis")
     snapshots: Mapped[list[KPISnapshot]] = relationship(
